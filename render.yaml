@@ -1,0 +1,28 @@
+# Render Blueprint — lets this whole app be deployed in one click via
+# "New +  ->  Blueprint" on render.com, instead of filling out a manual
+# web-service form. Builds from the repo's own Dockerfile, so it runs
+# identically to `docker build .` locally.
+#
+# GEMINI_API_KEY (and the optional NEO4J_* vars, only needed if you connect
+# a hosted Neo4j instance such as Neo4j Aura) are marked `sync: false`,
+# meaning Render will prompt for their values in the dashboard at deploy
+# time rather than reading them from this file — they never need to be
+# committed to git.
+services:
+  - type: web
+    name: aml-intelligence-platform
+    env: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: NEO4J_URI
+        sync: false
+      - key: NEO4J_USERNAME
+        sync: false
+      - key: NEO4J_PASSWORD
+        sync: false
+      - key: NEO4J_DATABASE
+        sync: false
